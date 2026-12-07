@@ -300,9 +300,9 @@
     .tape__body { display: none; padding-bottom: .5rem; }
     .tape.is-open .tape__body { display: block; }
   }
-  /* Phones: one strip only. The top bar scrolls away with the page and the
-     bottom strip carries the menu, the receipt and the call to action. */
-  @media (max-width: 860px) {
+  /* Phones and tablets: one strip only. The top bar scrolls away with the page
+     and the bottom strip carries the menu, the receipt and the call to action. */
+  @media (max-width: 1099.98px) {
     html { scroll-padding-top: 0; }
     .bar { position: absolute; background: transparent; border-bottom: 0; }
     .bar .go, .bar__menu, .bar nav { display: none; }
@@ -317,6 +317,14 @@
     .tape__nav { display: block; margin: 0; padding: 0; list-style: none; font-family: var(--sc-font-text); }
     .tape__nav a { display: block; padding: .8rem 0; border-top: 1px solid rgb(11 14 18 / .12); font-size: 1rem; font-weight: 600; text-decoration: none; }
     .tape__nav + .rc { margin-top: .5rem; font-size: .8rem; }
+  }
+  @media (min-width: 760.02px) and (max-width: 1099.98px) {
+    /* keep the hero's button clear of the strip */
+    .hero .sc-copy--lead, .hero__second { bottom: calc(clamp(2.5rem, 11vh, 7rem) + 4.5rem); }
+  }
+  @media (min-width: 700px) and (max-width: 1099.98px) {
+    .tape__body { max-width: 34rem; }
+    .tape__toggle { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.5rem; }
   }
 
   /* --------------------------------------------------------------- phone -- */
