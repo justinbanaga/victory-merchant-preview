@@ -27,6 +27,7 @@
     --paper: #FFFFFF;
     --night: #0B0E12;
     --tape-w: 17.5rem;
+    --bar-h: 3.75rem;
     --r: 6px;
   }
   /* The accent is too light to ring a control on the pale ground. */
@@ -76,7 +77,7 @@
     background: radial-gradient(60% 80% at calc(8% + var(--sc-p, 0) * 30%) 30%, rgb(255 255 255 / .55), transparent 70%);
     transform: none;
   }
-  .plane--unit { transform: translate3d(calc(var(--mx, 0) * 8px), 0, 0) scale(calc(1 + var(--sc-p, 0) * .24)); }
+  .plane--unit { transform: translate3d(calc(var(--mx, 0) * 8px), 0, 0) scale(calc(1 + var(--sc-p, 0) * var(--grow, .24))); }
   .plane--unit::before {         /* contact shadow, grouped with the terminal */
     content: ""; position: absolute; left: calc(var(--px) - 9%); top: calc(var(--py) - 1.6%);
     width: 20%; height: 4.5%; border-radius: 50%;
@@ -94,19 +95,34 @@
     background: linear-gradient(to top right,
       rgb(246 248 250 / .96) 0%, rgb(246 248 250 / .88) 28%, rgb(246 248 250 / .45) 48%, transparent 66%);
   }
-  .hero__bar {
-    position: absolute; z-index: 30; inset: 0 0 auto 0;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: clamp(1rem, 2.4vw, 1.75rem) var(--sc-gutter);
+  .bar {
+    position: fixed; z-index: 70; inset: 0 0 auto 0; height: var(--bar-h);
+    display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.25rem);
+    padding: 0 var(--sc-gutter); background: #F6F8FA;
+    border-bottom: 1px solid var(--sc-hairline); color: #0B0E12;
   }
-  .hero__bar img { width: clamp(9rem, 13vw, 12rem); height: auto; }
-  .hero__bar a { font-weight: 650; text-decoration: none; padding: .6rem 1rem; border-radius: var(--r); background: rgb(255 255 255 / .92); }
+  .bar__logo { margin-right: auto; display: flex; }
+  .bar__logo img { width: clamp(7.5rem, 11vw, 9.5rem); height: auto; }
+  .bar__links { display: flex; gap: clamp(1rem, 2.2vw, 2rem); margin: 0; padding: 0; list-style: none; }
+  .bar__links a { display: block; padding: .8rem 0; font-weight: 600; font-size: var(--sc-t-sm); text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .bar__links a:hover { text-decoration: underline; } }
+  .bar .go { min-height: 2.6rem; padding: 0 1.1rem; font-size: var(--sc-t-sm); box-shadow: none; white-space: nowrap; }
+  @media (max-width: 400px) { .bar { gap: .5rem; } .bar__logo img { width: 6.25rem; } .bar .go, .bar__menu { padding: 0 .7rem; } }
+  .bar__menu { display: none; min-height: 2.6rem; padding: 0 .9rem; border: 1.5px solid #0B0E12; border-radius: var(--r); background: transparent; font-weight: 650; font-size: var(--sc-t-sm); cursor: pointer; }
+  @media (max-width: 860px) {
+    .bar__menu { display: block; }
+    .bar__links { display: none; position: absolute; top: var(--bar-h); left: 0; right: 0; flex-direction: column; gap: 0; padding: .25rem var(--sc-gutter) .75rem; background: #F6F8FA; border-bottom: 1px solid var(--sc-hairline); }
+    .bar.is-open .bar__links { display: flex; }
+    .bar__links a { padding: .9rem 0; font-size: var(--sc-t-base); border-top: 1px solid var(--sc-hairline); }
+  }
+  html { scroll-padding-top: var(--bar-h); }
   .hero .sc-copy--lead { bottom: clamp(2.5rem, 11vh, 7rem); max-width: min(52rem, 60vw); }
   .hero .sc-copy--lead p { color: var(--sc-ink); max-width: 34ch; font-size: var(--sc-t-lg); line-height: 1.4; margin: var(--sc-5) 0 var(--sc-6); }
+  .hero .sc-copy--lead p.hero__promise { font-size: var(--sc-t-base); font-weight: 700; max-width: 40ch; margin: calc(var(--sc-4) * -1) 0 var(--sc-6); }
   .hero__second { bottom: clamp(2.5rem, 11vh, 7rem); max-width: min(34rem, 52vw); }
 
   /* -------------------------------------------------------- 2 question -- */
-  .ask { background: var(--sc-canvas); padding-block: clamp(5rem, 16vh, 11rem) clamp(5rem, 16vh, 11rem); }
+  .ask { background: var(--sc-canvas); padding-block: clamp(4rem, 11vh, 8rem) clamp(4rem, 11vh, 8rem); }
   .ask p { max-width: 44ch; font-size: var(--sc-t-lg); line-height: 1.45; color: var(--sc-ink-soft); margin-top: var(--sc-6); }
 
   /* ------------------------------------------------------------- 3 tap --
@@ -147,7 +163,7 @@
   .tap__ok .sc-display { font-size: clamp(3rem, 1rem + 6.4vw, 7rem); margin: 0; }
 
   /* ---------------------------------------------------------- 4 accept -- */
-  .accept { background: var(--sc-accent); color: var(--sc-ink); padding-block: clamp(3rem, 8vh, 6rem) var(--sc-section); }
+  .accept { background: var(--sc-accent); color: var(--sc-ink); padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 7vw, 8rem); }
   .accept .sc-body { color: var(--sc-ink); }
   .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .6rem; margin-top: var(--sc-6); padding: 0; list-style: none; max-width: 56rem; }
   .key {
@@ -229,10 +245,15 @@
   .sign__status { min-height: 1.6em; margin-top: var(--sc-4); font-weight: 600; }
   .sign__raw { display: none; width: 100%; max-width: 30rem; height: 11rem; margin-top: var(--sc-4); font-family: var(--sc-font-mono); font-size: .8rem; padding: .75rem; border: 1.5px solid var(--sc-ink); border-radius: var(--r); background: #fff; }
   .sign__raw.is-open { display: block; }
-  .foot { margin-top: var(--sc-section); border-top: 1px solid var(--sc-hairline); padding-block: var(--sc-6) calc(var(--sc-6) + env(safe-area-inset-bottom) + 3.5rem); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
-  .foot img { width: 8.5rem; height: auto; margin-right: auto; }
-  .foot a { padding: .6rem 0; }
+  .foot { margin-top: var(--sc-section); border-top: 1px solid var(--sc-hairline); padding-block: var(--sc-7) calc(var(--sc-6) + env(safe-area-inset-bottom, 0px) + 3.5rem); display: grid; gap: var(--sc-7) var(--sc-8); grid-template-columns: 1fr; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  @media (min-width: 760px) { .foot { grid-template-columns: 5fr 3fr 3fr; } }
   @media (min-width: 1100px) { .foot { padding-bottom: var(--sc-6); } }
+  .foot__lead img { width: 9rem; height: auto; }
+  .foot__lead p { max-width: 32ch; margin: var(--sc-4) 0 var(--sc-5); }
+  .foot h2 { font-family: var(--sc-font-text); font-size: var(--sc-t-sm); font-weight: 700; color: var(--sc-ink); margin: 0 0 var(--sc-2); letter-spacing: 0; }
+  .foot ul { margin: 0; padding: 0; list-style: none; }
+  .foot li a { display: inline-block; padding: .55rem 0; }
+  .foot__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; margin: 0; padding-top: var(--sc-5); border-top: 1px solid var(--sc-hairline); }
 
   /* ---------------------------------------------------- receipt lines --- */
   .rc { margin: 0; padding: 0; list-style: none; }
@@ -248,7 +269,7 @@
 
   /* ------------------------------------------------- the tape (chrome) -- */
   .tape {
-    position: fixed; z-index: var(--sc-z-chrome); top: 0; right: var(--sc-gutter); width: var(--tape-w);
+    position: fixed; z-index: var(--sc-z-chrome); top: var(--bar-h); right: var(--sc-gutter); width: var(--tape-w);
     filter: drop-shadow(0 2px 3px hsl(var(--sc-shadow-color) / .16)) drop-shadow(0 18px 30px hsl(var(--sc-shadow-color) / .22));
     transform: translate3d(0, -105%, 0); transition: transform 520ms var(--sc-ease-drawer); visibility: hidden;
   }
@@ -256,7 +277,7 @@
   .tape.is-torn { transform: translate3d(0, -105%, 0) rotate(2deg); visibility: hidden; transition: transform 420ms var(--sc-ease-in-out), visibility 0s 420ms; }
   .tape__paper {
     background: var(--paper); color: #0B0E12; padding: 1rem 1rem 1.7rem; font-family: var(--sc-font-mono); font-size: .74rem; line-height: 1.7;
-    max-height: min(82svh, 44rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
+    max-height: min(76svh, 42rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: none;
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
   }
   .tape__top { display: flex; align-items: center; gap: .6rem; padding-bottom: .5rem; }
@@ -281,16 +302,17 @@
 
   /* --------------------------------------------------------------- phone -- */
   @media (max-width: 760px) {
-    .scene { --px: 54%; --scene-x: -54%; }
+    .scene { --px: 54%; --py: 82%; --scene-x: -54%; --grow: .04; }
     .plane--unit img { height: 36%; }
     .plane--mark { opacity: 1; }
     .plane--mark img { left: 40%; top: 43%; width: 21%; }
     .plane--near { display: none; }
-    .hero .sc-copy--lead, .hero__second { bottom: auto; top: 5.5rem; max-width: none; }
-    .hero .sc-copy--lead p { font-size: var(--sc-t-base); margin: var(--sc-4) 0 var(--sc-5); }
+    .hero .sc-copy--lead, .hero__second { bottom: auto; top: calc(var(--bar-h) + 1.25rem); max-width: none; }
+    .hero .sc-copy--lead p { font-size: var(--sc-t-base); margin: var(--sc-3) 0 var(--sc-4); }
+    .hero .sc-copy--lead p.hero__promise { font-size: var(--sc-t-sm); margin: 0 0 var(--sc-4); }
     .plane--wash { background: linear-gradient(to bottom, rgb(246 248 250 / .97) 0%, rgb(246 248 250 / .94) 34%, rgb(246 248 250 / .3) 43%, transparent 50%); }
     .tap__rig { height: 46svh; bottom: 6svh; --rig-x: 50%; }
-    .tap .sc-copy, .tap .sc-copy--lead { top: 4.5rem; max-width: none; }
+    .tap .sc-copy, .tap .sc-copy--lead { top: calc(var(--bar-h) + 1rem); max-width: none; }
     
     .tap__feed { height: 24svh; }
     .bill dd { font-size: 1.15rem; }
@@ -299,10 +321,12 @@
   }
 
   @media (max-width: 760px) and (max-height: 700px) {
-    .scene { --px: 70%; --scene-x: -62%; }
-    .plane--unit img { height: 31%; }
-    .plane--mark img { left: 57%; top: 50%; width: 17%; }
+    .scene { --px: 70%; --py: 88%; --scene-x: -62%; }
+    .plane--unit img { height: 30%; }
+    .plane--mark img { left: 57%; top: 56%; width: 17%; }
     .plane--near { display: none; }
+    .hero .sc-copy--lead p:not(.hero__promise) { display: none; }
+    .hero .sc-copy--lead p.hero__promise { margin: var(--sc-3) 0 var(--sc-4); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -313,6 +337,20 @@
 </style>
 </head>
 <body>
+
+<header class="bar" id="bar">
+  <a class="bar__logo" href="#top"><img src="assets/logo.webp" width="900" height="266" alt="Victory Merchant Services"></a>
+  <button class="bar__menu" type="button" aria-expanded="false" aria-controls="bar-links">Menu</button>
+  <nav aria-label="Main">
+    <ul class="bar__links" id="bar-links">
+      <li><a href="#tap">How it works</a></li>
+      <li><a href="#setup">Solutions</a></li>
+      <li><a href="#bill">No hidden fees</a></li>
+      <li><a href="#sign">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="go" href="#sign">Get started</a>
+</header>
 
 <nav class="tape" id="tape" aria-label="Your receipt">
   <div class="tape__paper">
@@ -330,7 +368,7 @@
 <main id="top">
 
   <!-- 1 · the counter -->
-  <section class="hero" data-sc-act="pin" data-sc-span="1.9" data-hero>
+  <section class="hero" data-sc-act="pin" data-sc-span="1.7" data-hero>
     <div data-sc-stage>
       <div class="scene" aria-hidden="true">
         <div class="plane plane--far"><img src="assets/counter.webp" width="2400" height="1357" alt=""></div>
@@ -340,13 +378,10 @@
         <div class="plane plane--unit"><img src="assets/terminal2.webp" width="663" height="1400" alt=""></div>
         <div class="plane plane--near"><img src="assets/bag2.webp" width="700" height="1000" alt=""></div>
       </div>
-      <header class="hero__bar">
-        <img src="assets/logo.webp" width="900" height="266" alt="Victory Merchant Services">
-        <a href="#sign">Get started</a>
-      </header>
       <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.56 0 0.14">
         <h1 class="sc-display sc-display--xl">Take every payment.<br>Month to month.</h1>
         <p>Victory Merchant Services sets up card payments for businesses of all sizes: at the counter, online and on the go.</p>
+        <p class="hero__promise">No long-term contract. No hidden fees. No processor rate increases.</p>
         <a class="go" href="#sign">Get started</a>
       </div>
       <div class="sc-copy sc-copy--lead hero__second" data-sc-cue="0.62 1 0.12 0.1">
@@ -364,7 +399,7 @@
   </section>
 
   <!-- 3 · the tap (peak) -->
-  <section class="tap" id="tap" data-sc-act="pin" data-sc-span="3.3" data-peak>
+  <section class="tap" id="tap" data-sc-act="pin" data-sc-span="3" data-peak>
     <div data-sc-stage>
       <div class="tap__flood" aria-hidden="true"></div>
       <div class="tap__rig" aria-hidden="true">
@@ -449,7 +484,7 @@
   </section>
 
   <!-- 6 · not on this bill -->
-  <section class="bill on-night" id="bill" data-sc-act="pin" data-sc-span="1.5" data-mark="bill">
+  <section class="bill on-night" id="bill" data-sc-act="pin" data-sc-span="1.35" data-mark="bill">
     <div data-sc-stage>
       <div class="bill__in sc-wrap lane">
         <h2 class="sc-display sc-display--lg" data-sc-cue="0 1 0 0" data-sc-kinetic="lines">Not on this bill.</h2>
@@ -488,10 +523,30 @@
         </div>
       </div>
       <footer class="foot">
-        <img src="assets/logo.webp" width="900" height="266" alt="Victory Merchant Services">
-        <a href="https://www.victorymerchantservices.com/terms-conditions">Terms &amp; Conditions</a>
-        <a href="https://www.victorymerchantservices.com/privacy-policy">Privacy Policy</a>
-        <span>&copy; Victory Merchant Services</span>
+        <div class="foot__lead">
+          <img src="assets/logo.webp" width="900" height="266" alt="Victory Merchant Services">
+          <p>Card payments for businesses of all sizes. Month to month agreements, no hidden fees.</p>
+          <a class="go" href="#sign">Get started</a>
+        </div>
+        <nav aria-label="Footer">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#tap">How it works</a></li>
+            <li><a href="#accept">Ways to get paid</a></li>
+            <li><a href="#setup">Solutions</a></li>
+            <li><a href="#bill">No hidden fees</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="https://www.victorymerchantservices.com/about">About</a></li>
+            <li><a href="https://www.victorymerchantservices.com/contact">Contact us</a></li>
+            <li><a href="https://www.victorymerchantservices.com/terms-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="https://www.victorymerchantservices.com/privacy-policy">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <p class="foot__base"><span>&copy; Victory Merchant Services</span><span>Gateway partner: NMI</span></p>
       </footer>
     </div>
   </section>
@@ -684,6 +739,13 @@
   }
 
   /* phone: the stub opens the receipt */
+  var bar = $("bar"), menu = bar.querySelector(".bar__menu");
+  menu.addEventListener("click", function () {
+    menu.setAttribute("aria-expanded", String(bar.classList.toggle("is-open")));
+  });
+  bar.querySelector(".bar__links").addEventListener("click", function (e) {
+    if (e.target.closest("a")) { bar.classList.remove("is-open"); menu.setAttribute("aria-expanded", "false"); }
+  });
   var tog = tape.querySelector(".tape__toggle");
   tog.addEventListener("click", function () {
     var open = tape.classList.toggle("is-open");
