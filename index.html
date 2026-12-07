@@ -117,7 +117,7 @@
   }
   html { scroll-padding-top: var(--bar-h); }
   .hero .sc-copy--lead { bottom: clamp(2.5rem, 11vh, 7rem); max-width: min(52rem, 60vw); }
-  .hero .sc-copy--lead p { color: var(--sc-ink); max-width: 34ch; font-size: var(--sc-t-lg); line-height: 1.4; margin: var(--sc-5) 0 var(--sc-6); }
+  .hero .sc-copy--lead p { color: var(--sc-ink); max-width: 36ch; font-size: var(--sc-t-lg); line-height: 1.4; margin: var(--sc-5) 0 var(--sc-6); }
   .hero .sc-copy--lead p.hero__promise { font-size: var(--sc-t-base); font-weight: 700; max-width: 40ch; margin: calc(var(--sc-4) * -1) 0 var(--sc-6); }
   .hero__second { bottom: clamp(2.5rem, 11vh, 7rem); max-width: min(34rem, 52vw); }
 
@@ -222,6 +222,12 @@
   .bill i { flex: 1; border-bottom: 2px dotted var(--sc-hairline); translate: 0 -.3em; min-width: 1rem; }
   .bill dd { margin-left: 0; }
 
+  /* ----------------------------------------------------------- about --- */
+  .about { background: var(--sc-surface); }
+  .about__grid { display: grid; gap: var(--sc-6) clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .about__grid { grid-template-columns: 4fr 6fr; align-items: start; } }
+  .about__text > * + * { margin-top: var(--sc-4); }
+
   /* ------------------------------------------------------------ 7 sign -- */
   .sign { background: var(--sc-canvas); padding-block: var(--sc-section) 0; }
   .sign__grid { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; align-items: start; }
@@ -242,6 +248,12 @@
   .ghost { min-height: 3rem; padding: 0 1.2rem; border: 1.5px solid var(--sc-ink); border-radius: var(--r); background: transparent; font-weight: 650; cursor: pointer; transition: background-color 150ms var(--sc-ease-out), transform 120ms var(--sc-ease-out); }
   .ghost:active { transform: scale(.975); }
   @media (hover: hover) and (pointer: fine) { .ghost:hover { background: #e6f4fb; } }
+  .next { margin-top: var(--sc-7); max-width: 26rem; }
+  .next h3 { font-size: var(--sc-t-lg); }
+  .next ol { margin: var(--sc-4) 0 0; padding: 0; list-style: none; counter-reset: n; color: var(--sc-ink-soft); }
+  .next li { counter-increment: n; position: relative; padding: .8rem 0 .8rem 2.6rem; border-top: 1px solid var(--sc-hairline); }
+  .next li::before { content: counter(n); position: absolute; left: 0; top: .75rem; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--sc-ink); color: #fff; font-family: var(--sc-font-mono); font-size: .8rem; font-weight: 600; }
+  .next strong { color: var(--sc-ink); }
   .sign__status { min-height: 1.6em; margin-top: var(--sc-4); font-weight: 600; }
   .sign__raw { display: none; width: 100%; max-width: 30rem; height: 11rem; margin-top: var(--sc-4); font-family: var(--sc-font-mono); font-size: .8rem; padding: .75rem; border: 1.5px solid var(--sc-ink); border-radius: var(--r); background: #fff; }
   .sign__raw.is-open { display: block; }
@@ -373,6 +385,7 @@
       <li><a href="#tap">How it works</a></li>
       <li><a href="#setup">Solutions</a></li>
       <li><a href="#bill">No hidden fees</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#sign">Get in touch</a></li>
     </ul>
   </nav>
@@ -393,6 +406,7 @@
         <li><a href="#tap">How it works</a></li>
         <li><a href="#setup">Solutions</a></li>
         <li><a href="#bill">No hidden fees</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#sign">Get in touch</a></li>
       </ul>
       <ul class="rc" id="tape-lines"></ul>
@@ -415,7 +429,7 @@
       </div>
       <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.56 0 0.14">
         <h1 class="sc-display sc-display--xl">Take every payment.<br>Month to month.</h1>
-        <p>Victory Merchant Services sets up card payments for businesses of all sizes: at the counter, online and on the go.</p>
+        <p>Card payments for small businesses, auto shops, retailers, fuel stops and online stores: at the counter, online and on the go.</p>
         <p class="hero__promise">No long-term contract. No hidden fees. No processor rate increases.</p>
         <a class="go" href="#sign">Get started</a>
       </div>
@@ -533,6 +547,19 @@
     </div>
   </section>
 
+  <!-- about -->
+  <section class="about sc-section" id="about" data-sc-act="flow">
+    <div class="sc-wrap lane about__grid" data-sc-in data-sc-stagger="70">
+      <h2 class="sc-display sc-display--lg">Who we are.</h2>
+      <div class="about__text">
+        <p class="sc-lede">Victory Merchant Services exists to give businesses of all sizes efficient, secure and convenient payment processing.</p>
+        <p class="sc-body">We understand the challenges merchants face in today's digital economy. Our aim is to streamline how you take payments, reduce your costs and make paying easier for your customers.</p>
+        <p class="sc-body">We set up small businesses, automotive, retailers, fuel and convenience stores, and e-commerce.</p>
+        <p class="kit__note">Gateway partner: NMI</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 7 · sign here -->
   <section class="sign" id="sign" data-sc-act="flow" data-mark="sign">
     <div class="sc-wrap">
@@ -546,6 +573,14 @@
           </div>
           <p class="sign__status" id="status" role="status" aria-live="polite"></p>
           <textarea class="sign__raw" id="raw" readonly aria-label="Your receipt as text"></textarea>
+          <div class="next">
+            <h3>What happens next</h3>
+            <ol>
+              <li><strong>Build your receipt.</strong> Pick how your customers pay and what you want set up.</li>
+              <li><strong>Send it to us.</strong> "Get started" copies it and opens our contact form. Paste it into the message box.</li>
+              <li><strong>We reply about your set-up.</strong> Month to month, with no hidden fees.</li>
+            </ol>
+          </div>
         </div>
         <div class="slip-wrap">
           <div class="slip">
@@ -575,8 +610,8 @@
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="https://www.victorymerchantservices.com/about">About</a></li>
-            <li><a href="https://www.victorymerchantservices.com/contact">Contact us</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#sign">Get in touch</a></li>
             <li><a href="https://www.victorymerchantservices.com/terms-conditions">Terms &amp; Conditions</a></li>
             <li><a href="https://www.victorymerchantservices.com/privacy-policy">Privacy Policy</a></li>
           </ul>
